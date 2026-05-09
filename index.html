@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bluethroat - WebGL Image Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>Bluethroat</h1>
+        <p class="subtitle">WebGL Image Processor</p>
+      </div>
+
+      <div class="sidebar-content">
+        <div class="control-group">
+          <label class="upload-btn" id="uploadLabel">
+            <input type="file" id="imageUpload" accept="image/*" style="display:none;">
+            <span>Upload Image</span>
+          </label>
+          <p class="filename" id="fileName">No file selected</p>
+        </div>
+
+        <div class="control-group">
+          <label class="slider-label"><span>Aspect Ratio</span></label>
+          <div class="ratio-buttons" id="ratioButtons">
+            <button class="ratio-btn active" data-ratio="landscape" data-w="1200" data-h="675">Landscape</button>
+            <button class="ratio-btn" data-ratio="dp" data-w="1080" data-h="1080">DP (1:1)</button>
+            <button class="ratio-btn" data-ratio="wallpaper" data-w="1920" data-h="1080">Wallpaper</button>
+            <button class="ratio-btn" data-ratio="twitter" data-w="1500" data-h="500">Twitter (3:1)</button>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="control-group">
+          <label class="slider-label">
+            <span>Exposure</span>
+            <span class="slider-value" id="exposureValue">23</span>
+          </label>
+          <input type="range" id="exposure" min="-50" max="50" value="23" class="slider">
+        </div>
+
+        <div class="control-group">
+          <label class="slider-label">
+            <span>Contrast</span>
+            <span class="slider-value" id="contrastValue">64</span>
+          </label>
+          <input type="range" id="contrast" min="0" max="200" value="64" class="slider">
+        </div>
+
+        <div class="control-group">
+          <label class="slider-label">
+            <span>Vertical Dither Scale</span>
+            <span class="slider-value" id="ditherScaleValue">27</span>
+          </label>
+          <input type="range" id="ditherScale" min="0" max="100" value="27" class="slider">
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="exportBtn" class="export-btn" disabled>Export as PNG</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div id="zoomControls">
+        <button class="zoom-btn" id="zoomOut">−</button>
+        <span class="zoom-level" id="zoomLevel">100%</span>
+        <button class="zoom-btn" id="zoomIn">+</button>
+      </div>
+      <div id="canvasWrap">
+        <canvas id="canvas" width="1200" height="675"></canvas>
+      </div>
+      <div id="placeholder">
+        <p>Upload an image to begin</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
